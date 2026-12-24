@@ -1,0 +1,17 @@
+# Optional: a real PostgreSQL for local development.
+#   docker compose up -d
+#   export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/mudhakara
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mudhakara
+    ports:
+      - '5432:5432'
+    volumes:
+      - mudhakara-db:/var/lib/postgresql/data
+volumes:
+  mudhakara-db:

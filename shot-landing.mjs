@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox','--hide-scrollbars','--force-color-profile=srgb'], env: { ...process.env, TZ: 'Africa/Cairo' } });
+const p = await b.newPage();
+await p.setViewport({ width: 1440, height: 940, deviceScaleFactor: 2 });
+await p.goto('http://localhost:3000/', { waitUntil: 'networkidle0' });
+await p.evaluate(() => document.fonts.ready);
+await new Promise(r => setTimeout(r, 900));
+await p.screenshot({ path: 'docs/screenshots/landing.png' });
+await p.screenshot({ path: 'docs/screenshots/landing-full.png', fullPage: true });
+console.log('ok');
+await b.close();
